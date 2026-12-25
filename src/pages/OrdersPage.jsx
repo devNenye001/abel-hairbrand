@@ -89,10 +89,6 @@ export default function OrdersPage({
             <h1 id="orders-heading" className="orders-main-title">
               Orders
             </h1>
-            <p className="orders-count-note">
-              {orders.length} {orders.length === 1 ? 'order' : 'orders'} placed — every
-              wig ships in our complimentary signature hairbox.
-            </p>
 
             <div className="orders-filter-bar" role="tablist" aria-label="Filter orders by status">
               {STATUS_FILTERS.map((status) => (

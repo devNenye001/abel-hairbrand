@@ -35,25 +35,16 @@ export default function ShopPage({
 
   return (
     <div className="catalog-page">
-      <section className="catalog-hero" aria-labelledby="shop-heading">
+      <section className="catalog-hero catalog-hero-compact" aria-labelledby="shop-heading">
         <motion.h1
           id="shop-heading"
           className="catalog-title"
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 18 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, ease: EASE }}
+          transition={{ duration: 0.55, ease: EASE }}
         >
-          Shop All Wigs
+          Shop
         </motion.h1>
-        <motion.p
-          className="catalog-subtitle"
-          initial={{ opacity: 0, y: 14 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.55, delay: 0.1, ease: EASE }}
-        >
-          Luxury wigs and bundles crafted for effortless confidence — delivered worldwide
-          in our complimentary signature hairbox.
-        </motion.p>
       </section>
 
       <div className="shop-toolbar">
@@ -89,7 +80,7 @@ export default function ShopPage({
         </div>
       </div>
 
-      <div className="catalog-grid">
+      <div className="shop-grid">
         {filteredProducts.map((product, index) => {
           const isWishlisted = wishlist.includes(product.id);
           const isAdded = recentlyAdded === product.id;
@@ -97,10 +88,10 @@ export default function ShopPage({
           return (
             <motion.article
               key={product.id}
-              className="product-card"
-              initial={{ opacity: 0, y: 22 }}
+              className="shop-card"
+              initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: Math.min(index, 7) * 0.05, ease: EASE }}
+              transition={{ duration: 0.45, delay: Math.min(index, 7) * 0.05, ease: EASE }}
             >
               <div className="product-image-wrap">
                 <img
@@ -132,27 +123,17 @@ export default function ShopPage({
 
                 <motion.button
                   type="button"
-                  className={`quick-add-btn ${isAdded ? 'is-added' : ''}`}
-                  aria-label={`Quick add ${product.name}`}
+                  className={`shop-add-pill ${isAdded ? 'is-added' : ''}`}
                   onClick={() => onQuickAdd(product)}
-                  whileTap={{ scale: 0.9 }}
+                  whileTap={{ scale: 0.95 }}
                 >
-                  {isAdded ? (
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
-                      <polyline points="20 6 9 17 4 12" />
-                    </svg>
-                  ) : (
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round">
-                      <line x1="12" y1="5" x2="12" y2="19" />
-                      <line x1="5" y1="12" x2="19" y2="12" />
-                    </svg>
-                  )}
+                  {isAdded ? 'Added ✓' : 'Add to Cart'}
                 </motion.button>
               </div>
 
-              <div className="product-meta">
-                <h3 className="product-name">{product.name}</h3>
-                <p className="product-price">{product.price}</p>
+              <div className="shop-card-meta">
+                <h3 className="shop-card-name">{product.name}</h3>
+                <p className="shop-card-price">{product.price}</p>
               </div>
             </motion.article>
           );

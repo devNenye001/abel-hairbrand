@@ -198,13 +198,7 @@ export default function CheckoutPage({
             transition={{ duration: 0.45, ease: EASE }}
           >
             <div className="checkout-top-bar">
-              <div>
-                <h1 className="checkout-title">Secure Checkout</h1>
-                <p className="checkout-subtitle">
-                  Complete your details below — every order includes our complimentary
-                  signature hairbox.
-                </p>
-              </div>
+              <h1 className="checkout-title">Checkout</h1>
               <button
                 type="button"
                 className="demo-fill-btn"

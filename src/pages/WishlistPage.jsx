@@ -58,7 +58,7 @@ export default function WishlistPage({
       ) : (
         /* Populated Wishlist State */
         <>
-          <section className="catalog-hero" aria-labelledby="wishlist-heading">
+          <section className="catalog-hero catalog-hero-compact" aria-labelledby="wishlist-heading">
             <motion.h1
               id="wishlist-heading"
               className="catalog-title"
@@ -68,9 +68,6 @@ export default function WishlistPage({
             >
               Wishlist
             </motion.h1>
-            <p className="catalog-subtitle">
-              Your saved Abel Hairbrand favourites, ready whenever you are.
-            </p>
           </section>
 
           <div className="wishlist-actions-bar">
